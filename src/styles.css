@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/outfit-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/outfit-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-bg: #f7f4ef;
+  --color-surface: #fffcf8;
+  --color-desk: #efe8de;
+  --color-ink: #36384c;
+  --color-muted: #6a5d68;
+  --color-line: #eadfd4;
+  --color-accent: #613a43;
+  --color-accent-fg: #f7f4ef;
+  --color-expense: #613a43;
+  --color-income: #4e6244;
+  --color-transfer: #36384c;
+  --color-warn: #8a5560;
+  --color-soft: #f3e6e1;
+  --color-bar-gray: #e3bab3;
+  --color-bar-green: #849974;
+  --color-bar-orange: #a86b72;
+  --color-bar-red: #613a43;
+  --radius-card: 1.5rem;
+}
+
+.dark {
+  --color-bg: #2a2c3c;
+  --color-surface: #36384c;
+  --color-desk: #1c1e2a;
+  --color-ink: #e9dccd;
+  --color-muted: #e3bab3;
+  --color-line: #4e4458;
+  --color-accent: #e3bab3;
+  --color-accent-fg: #36384c;
+  --color-expense: #e3bab3;
+  --color-income: #849974;
+  --color-transfer: #e9dccd;
+  --color-warn: #e3bab3;
+  --color-soft: #45475c;
+  --color-bar-gray: #5a5468;
+  --color-bar-green: #849974;
+  --color-bar-orange: #c4928c;
+  --color-bar-red: #e3bab3;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:not(:disabled),
+  a,
+  [role="button"]:not(:disabled) {
+    transition: scale 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out, opacity 150ms ease-out;
+  }
+  button:not(:disabled):active,
+  a:active,
+  [role="button"]:not(:disabled):active {
+    scale: 0.96;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.fab-lift {
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--color-accent) 32%, transparent);
+}
+
+.dock {
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--color-ink) 16%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.snap-row {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-card {
+  width: 84%;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
